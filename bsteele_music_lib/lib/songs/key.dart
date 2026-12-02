@@ -471,6 +471,10 @@ final class MajorKey extends Key implements Comparable<MajorKey> {
     return null;
   }
 
+  int getMinorScaleHalfStepsByNote(int note) {
+    return _minorScale[note % _minorScale.length];
+  }
+
   /// get the key's scale note for the given note
   ScaleNote getKeyScaleNoteFor(ScaleNote note) {
     return getMajorScaleByNote(note.scaleNumber - getKeyScaleNote().scaleNumber);
