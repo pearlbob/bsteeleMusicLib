@@ -171,6 +171,11 @@ class Util {
     );
   }
 
+  static bool startsWithUppercase(String text) {
+    if (text.isEmpty) return false;
+    return RegExp(r'^[A-Z]').hasMatch(text);
+  }
+
   static String camelCaseToLowercaseSpace(String s) {
     return s.replaceAllMapped(_singleCapRegExp, (Match match) {
       return ' ${match.group(1)!.toLowerCase()}';

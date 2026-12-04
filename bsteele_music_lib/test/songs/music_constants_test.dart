@@ -6,7 +6,13 @@ void main() {
   Logger.level = Level.info;
 
   test('diatonics test', () {
-    parseTest('I iv V I');
+    {
+      List<Diatonic> list = parseTest('I iv V I');
+      expect(list[0].isMajor(), true);
+      expect(list[1].isMajor(), false);
+      expect(list[2].isMajor(), true);
+      expect(list[3].isMajor(), true);
+    }
 
     for (Diatonic d in majorDiatonics) {
       List<Diatonic> list = parseTest(d.label);
@@ -20,7 +26,6 @@ void main() {
     for (Diatonic d0 in Diatonic.values) {
       for (Diatonic d1 in Diatonic.values) {
         for (Diatonic d2 in Diatonic.values) {
-
           List<Diatonic> list = parseTest('${d0.label} ${d1.label} ${d2.label}');
           assert(list.length == 3);
           assert(list[0] == d0);

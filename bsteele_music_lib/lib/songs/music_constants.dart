@@ -1,5 +1,7 @@
 import 'dart:math';
 
+import 'package:bsteele_music_lib/util/util.dart';
+
 import 'chord_descriptor.dart';
 
 enum Diatonic {
@@ -39,6 +41,16 @@ enum Diatonic {
 
     return ret;
   }
+
+  bool isMinor() {
+    return !isMajor();
+  }
+
+  bool isMajor() {
+    return _cache.putIfAbsent(this, () => Util.startsWithUppercase(_label));
+  }
+
+  static final _cache = <Diatonic, bool>{};
 
   String get label => _label;
   final String _label;
