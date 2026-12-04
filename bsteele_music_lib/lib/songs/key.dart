@@ -411,8 +411,8 @@ final class MajorKey extends Key implements Comparable<MajorKey> {
   /// Return the requested diatonic chord by degree.
   /// Counts from zero. For example, 0 represents the I chord, 3 represents the IV chord.
   ScaleChord getMajorDiatonicByDegree(int note) {
-    note = note % _majorDiatonics.length;
-    return _majorDiatonics[note];
+    final int diatonicIndex = note % _majorDiatonics.length;
+    return _majorDiatonics[diatonicIndex];
   }
 
   ScaleChord getMajorScaleChord() {
@@ -420,8 +420,8 @@ final class MajorKey extends Key implements Comparable<MajorKey> {
   }
 
   ScaleChord getMinorDiatonicByDegree(int degree) {
-    degree = degree % _minorDiatonics.length;
-    return _minorDiatonics[degree];
+    final int diatonicIndex = degree % _minorDiatonics.length;
+    return _minorDiatonics[diatonicIndex];
   }
 
   ScaleChord getMinorScaleChord() {
@@ -436,8 +436,8 @@ final class MajorKey extends Key implements Comparable<MajorKey> {
   /// Return the major scale note by it's note number.
   /// Counts from zero.
   ScaleNote getMajorScaleByNote(int note) {
-    note = note % MusicConstants.notesPerScale;
-    return getKeyScaleNoteByHalfStep(_majorScale[note]);
+    final getNote = note % MusicConstants.notesPerScale;
+    return getKeyScaleNoteByHalfStep(_majorScale[getNote]);
   }
 
   int getMajorScaleHalfStepsByNote(int note) {
@@ -445,9 +445,9 @@ final class MajorKey extends Key implements Comparable<MajorKey> {
   }
 
   int? getMajorScaleNumberByHalfStep(int halfStep) {
-    halfStep = halfStep % MusicConstants.halfStepsPerOctave;
+    final limitedHalfStep = halfStep % MusicConstants.halfStepsPerOctave;
     for (var i = 0; i < _majorScale.length; i++) {
-      if (_majorScale[i] == halfStep) {
+      if (_majorScale[i] == limitedHalfStep) {
         return i;
       }
     }
@@ -457,14 +457,14 @@ final class MajorKey extends Key implements Comparable<MajorKey> {
   /// Return the minor scale note by it's note number.
   /// Counts from zero.
   ScaleNote getMinorScaleByNote(int note) {
-    note = note % MusicConstants.notesPerScale;
-    return getKeyScaleNoteByHalfStep(_minorScale[note]);
+    final limitedNote = note % MusicConstants.notesPerScale;
+    return getKeyScaleNoteByHalfStep(_minorScale[limitedNote]);
   }
 
   int? getMinorScaleNumberByHalfStep(int halfStep) {
-    halfStep = halfStep % MusicConstants.halfStepsPerOctave;
+    final limitedHalfStep = halfStep % MusicConstants.halfStepsPerOctave;
     for (var i = 0; i < _minorScale.length; i++) {
-      if (_minorScale[i] == halfStep) {
+      if (_minorScale[i] == limitedHalfStep) {
         return i;
       }
     }
@@ -564,8 +564,8 @@ final class MajorKey extends Key implements Comparable<MajorKey> {
 
   /// Counts from zero.
   ScaleNote getKeyScaleNoteByHalfStep(int halfStep) {
-    halfStep += keyValue * MusicConstants.halfStepsToFifth + MusicConstants.halfStepsFromAtoC;
-    return getScaleNoteByHalfStep(halfStep);
+    int getHalfStep = halfStep + keyValue * MusicConstants.halfStepsToFifth + MusicConstants.halfStepsFromAtoC;
+    return getScaleNoteByHalfStep(getHalfStep);
   }
 
   /// Return the scale note offset by the given half steps in the accidental required by this key.

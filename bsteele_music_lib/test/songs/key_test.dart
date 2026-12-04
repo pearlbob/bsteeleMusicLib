@@ -1072,7 +1072,7 @@ void main() {
     for (var keyEnum in MajorKeyEnum.values) {
       MajorKey parentMajorKey = MajorKey.get(keyEnum);
       for (var mode in Mode.values) {
-        print('parentMajorkey: $parentMajorKey, mode: $mode');
+        print('parentMajorKey: $parentMajorKey, mode: $mode');
 
         final List<ChordComponent> components = getModeChordComponents(mode);
 
