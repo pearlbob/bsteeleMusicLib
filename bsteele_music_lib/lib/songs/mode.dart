@@ -136,6 +136,6 @@ ScaleNote getModeChromaticNote(MajorKey key, Mode mode, int halfStep) {
 
 ScaleChord getModeTriad(MajorKey key, Mode mode, int note) {
   final int limitedNote = note % MusicConstants.notesPerScale;
-  final ScaleNote scaleNote = getModeScaleNote(key, mode, note);
-  return ScaleChord(scaleNote, _modeChordDescriptorMap[mode]![note]);
+  final ScaleNote scaleNote = getModeScaleNote(key, mode, limitedNote);
+  return ScaleChord(scaleNote, _modeChordDescriptorMap[mode]![limitedNote]);
 }

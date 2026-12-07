@@ -14,6 +14,11 @@ void main() {
       expect(list[3].isMajor(), true);
     }
 
+    expect(Diatonic.major_I.scaleOffset, 0);
+    expect(Diatonic.minor_III.scaleOffset, 2);
+    expect(Diatonic.major_IV.scaleOffset, 3);
+    expect(Diatonic.major_vii.scaleOffset, 6);
+
     for (Diatonic d in majorDiatonics) {
       List<Diatonic> list = parseTest(d.label);
       assert(list.first == d);

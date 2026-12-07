@@ -5,23 +5,22 @@ import 'package:bsteele_music_lib/util/util.dart';
 import 'chord_descriptor.dart';
 
 enum Diatonic {
-  major_I('I', 0),
-  mm_ii('ii', 2),
-  major_iii('iii', 4),
-  major_IV('IV', 5),
-  major_V('V', 7),
-  mm_VI('VI', 9),
-  major_vii('vii', 10),
+  major_I('I', 1 - 1, 0),
+  mm_ii('ii', 2 - 1, 2),
+  major_iii('iii', 3 - 1, 4),
+  major_IV('IV', 4 - 1, 5),
+  major_V('V', 5 - 1, 7),
+  mm_VI('VI', 6 - 1, 9),
+  major_vii('vii', 7 - 1, 10),
+  minor_i('i', 1 - 1, 1),
+  minor_II('II', 2 - 1, 2),
+  minor_III('III', 3 - 1, 4),
+  minor_iv('iv', 4 - 1, 5),
+  minor_v('v', 5 - 1, 7),
+  mm_vi('vi', 6 - 1, 9),
+  minor_VII('VII', 7 - 1, 10);
 
-  minor_i('i', 1),
-  minor_II('II', 2),
-  minor_III('III', 4),
-  minor_iv('iv', 5),
-  minor_v('v', 7),
-  mm_vi('vi', 9),
-  minor_VII('VII', 10);
-
-  Diatonic(this._label, this.halfStep);
+  Diatonic(this._label, this.scaleOffset, this.halfStep);
 
   static List<Diatonic> parse(String s) {
     List<Diatonic> ret = [];
@@ -56,6 +55,7 @@ enum Diatonic {
 
   String get label => _label;
   final String _label;
+  final int scaleOffset;
   final int halfStep;
 }
 
