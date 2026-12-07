@@ -1,3 +1,7 @@
+import 'package:bsteele_music_lib/songs/chord.dart';
+import 'package:bsteele_music_lib/songs/chord_anticipation_or_delay.dart';
+import 'package:bsteele_music_lib/songs/chord_descriptor.dart';
+import 'package:bsteele_music_lib/songs/scale_chord.dart';
 import 'package:bsteele_music_lib/songs/scale_note.dart';
 
 import 'chord_component.dart';
@@ -22,15 +26,22 @@ enum PentatonicScale {
 }
 
 enum Mode {
-  ionian(0, '1 2 3 4 5 6 7', true), // The standard major scale (e.g., C-D-E-F-G-A-B-C).
-  dorian(2, '1 2 b3 4 5 6 b7', false), // A minor mode with a raised 6th (e.g., D-E-F-G-A-B-C-D).
-  phrygian(4, '1 b2 b3 4 5 b6 b7', false), // A minor mode with a lowered 2nd (e.g., E-F-G-A-B-C-D-E).
-  lydian(5, '1 2 3 #4 5 6 7', true), // A major mode with a raised 4th (e.g., F-G-A-B-C-D-E-F).
-  mixolydian(7, '1 2 3 4 5 6 b7', true), // A major mode with a lowered 7th (e.g., G-A-B-C-D-E-F-G).
-  aeolian(9, '1 2 b3 4 5 b6 b7', false), // The natural minor scale (e.g., A-B-C-D-E-F-G-A).
-  locrian(11, '1 b2 b3 4 b5 b6 b7', false); // A diminished mode, rarely used (e.g., B-C-D-E-F-G-A-B).
+  // The standard "major" scale (e.g., C-D-E-F-G-A-B-C).
+  ionian(0, true, [.root, .second, .third, .fourth, .fifth, .sixth, .seventh]),
+  // A minor mode with a raised 6th (e.g., D-E-F-G-A-B-C-D).
+  dorian(2, false, [.root, .second, .flatThird, .fourth, .fifth, .sixth, .flatSeventh]),
+  // A minor mode with a lowered 2nd (e.g., E-F-G-A-B-C-D-E).
+  phrygian(4, false, [.root, .flatSecond, .flatThird, .fourth, .fifth, .flatSixth, .flatSeventh]),
+  // A major mode with a raised 4th (e.g., F-G-A-B-C-D-E-F).
+  lydian(5, true, [.root, .second, .third, .sharpFourth, .fifth, .sixth, .seventh]),
+  // A major mode with a lowered 7th (e.g., G-A-B-C-D-E-F-G).
+  mixolydian(7, true, [.root, .second, .third, .fourth, .fifth, .sixth, .flatSeventh]),
+  // The "natural minor" scale (e.g., A-B-C-D-E-F-G-A).
+  aeolian(9, false, [.root, .second, .flatThird, .fourth, .fifth, .flatSixth, .flatSeventh]),
+  // A diminished mode, rarely used (e.g., B-C-D-E-F-G-A-B).
+  locrian(11, false, [.root, .flatSecond, .flatThird, .fourth, .flatFifth, .flatSixth, .flatSeventh]);
 
-  const Mode(this.halfStep, this.formula, this._isMajor);
+  const Mode(this.halfStep, this._isMajor, this._chordComponents);
 
   PentatonicScale get pentatonicScale => isMajor ? PentatonicScale.major : PentatonicScale.minor;
 
@@ -39,29 +50,81 @@ enum Mode {
   bool get isMinor => !_isMajor;
 
   final int halfStep;
-  final String formula;
   final _isMajor;
+  final List<ChordComponent> _chordComponents;
 
-  List<ChordComponent> get chordComponents => ChordComponent.parse(formula).toList(growable: false);
+  List<ChordComponent> get chordComponents => _chordComponents;
 }
 
-Map<Mode, List<ChordComponent>> _map = Map();
-
-List<ChordComponent> getModeChordComponents(Mode mode) {
-  //  lazy eval
-  List<ChordComponent>? ret = _map[mode];
-  if (ret != null) {
-    return ret;
-  }
-
-  ret = mode.chordComponents;
-  _map[mode] = ret;
-  return ret;
-}
+Map<Mode, List<ChordDescriptor>> _modeChordDescriptorMap = <Mode, List<ChordDescriptor>>{
+      .ionian: [
+    ChordDescriptor.major, // root
+    ChordDescriptor.minor, // second
+    ChordDescriptor.minor, // third
+    ChordDescriptor.major, // fourth
+    ChordDescriptor.major, // fifth
+    ChordDescriptor.minor, // sixth
+    ChordDescriptor.diminished, // seventh
+  ],
+      .dorian: [
+    ChordDescriptor.minor, // root
+    ChordDescriptor.minor, // second
+    ChordDescriptor.major, // flatThird
+    ChordDescriptor.major, // fourth
+    ChordDescriptor.minor, // fifth
+    ChordDescriptor.diminished, // sixth
+    ChordDescriptor.major, // flatSeventh
+  ],
+      .phrygian: [
+    ChordDescriptor.minor, // root
+    ChordDescriptor.major, // flatSecond
+    ChordDescriptor.major, // flatThird
+    ChordDescriptor.minor, // fourth
+    ChordDescriptor.diminished, // fifth
+    ChordDescriptor.major, // flatSixth
+    ChordDescriptor.minor, // flatSeventh
+  ],
+      .lydian: [
+    ChordDescriptor.major, // root
+    ChordDescriptor.major, // second
+    ChordDescriptor.minor, // third
+    ChordDescriptor.diminished, // sharpFourth
+    ChordDescriptor.major, // fifth
+    ChordDescriptor.minor, // sixth
+    ChordDescriptor.minor, // sixth
+  ],
+      .mixolydian: [
+    ChordDescriptor.major, // root
+    ChordDescriptor.minor, // second
+    ChordDescriptor.diminished, // third
+    ChordDescriptor.major, // fourth
+    ChordDescriptor.minor, // fifth
+    ChordDescriptor.minor, // sixth
+    ChordDescriptor.major, // flatSeventh
+  ],
+      .aeolian: [
+    ChordDescriptor.minor, // root
+    ChordDescriptor.diminished, // second
+    ChordDescriptor.major, // flatThird
+    ChordDescriptor.minor, // fourth
+    ChordDescriptor.minor, // fifth
+    ChordDescriptor.major, // flatSixth
+    ChordDescriptor.major, // flatSeventh
+  ],
+      .locrian: [
+    ChordDescriptor.diminished, // root
+    ChordDescriptor.major, // flatSecond
+    ChordDescriptor.minor, // flatThird
+    ChordDescriptor.minor, // fourth
+    ChordDescriptor.major, // flatFifth
+    ChordDescriptor.major, // flatSixth
+    ChordDescriptor.minor, // flatSeventh
+  ],
+};
 
 ScaleNote getModeScaleNote(MajorKey key, Mode mode, int note) {
   //  note counts from zero, not one!
-  final List<ChordComponent> components = getModeChordComponents(mode);
+  final List<ChordComponent> components = mode.chordComponents;
   return key
       .getKeyScaleNoteByHalfStep(components[note % MusicConstants.notesPerScale].halfSteps)
       .asSharp(value: key.isSharp);
@@ -69,4 +132,10 @@ ScaleNote getModeScaleNote(MajorKey key, Mode mode, int note) {
 
 ScaleNote getModeChromaticNote(MajorKey key, Mode mode, int halfStep) {
   return key.getKeyScaleNoteByHalfStep(halfStep).asSharp(value: key.isSharp);
+}
+
+ScaleChord getModeTriad(MajorKey key, Mode mode, int note) {
+  final int limitedNote = note % MusicConstants.notesPerScale;
+  final ScaleNote scaleNote = getModeScaleNote(key, mode, note);
+  return ScaleChord(scaleNote, _modeChordDescriptorMap[mode]![note]);
 }

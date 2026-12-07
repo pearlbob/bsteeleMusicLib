@@ -980,7 +980,7 @@ void main() {
   test('test modes', () {
     //  for visual inspection:
     for (var mode in Mode.values) {
-      print('${mode.name.toString().padLeft(10)}: ${mode.formula}');
+      print('${mode.name.toString().padLeft(10)}: ${mode.chordComponents}');
     }
     print('');
 
@@ -1011,7 +1011,7 @@ void main() {
 
     MajorKey parentMajorKey = MajorKey.C;
     for (var mode in Mode.values) {
-      final List<ChordComponent> components = getModeChordComponents(mode);
+      final List<ChordComponent> components = mode.chordComponents;
       {
         final StringBuffer sb = StringBuffer();
         for (int i = 0; i < components.length; i++) {
@@ -1074,7 +1074,7 @@ void main() {
       for (var mode in Mode.values) {
         print('parentMajorKey: $parentMajorKey, mode: $mode');
 
-        final List<ChordComponent> components = getModeChordComponents(mode);
+        final List<ChordComponent> components = mode.chordComponents;
 
         {
           final StringBuffer sb = StringBuffer();

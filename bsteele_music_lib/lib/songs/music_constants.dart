@@ -12,8 +12,9 @@ enum Diatonic {
   major_V('V', 7),
   mm_VI('VI', 9),
   major_vii('vii', 10),
+
   minor_i('i', 1),
-  //mm_ii('ii', 2),
+  minor_II('II', 2),
   minor_III('III', 4),
   minor_iv('iv', 5),
   minor_v('v', 7),
@@ -26,6 +27,7 @@ enum Diatonic {
     List<Diatonic> ret = [];
 
     for (String diatonicLabel in s.split(' ')) {
+      if (diatonicLabel.isEmpty) continue;
       Diatonic? diatonic;
       for (Diatonic d in Diatonic.values) {
         if (diatonicLabel == d._label) {
@@ -59,7 +61,7 @@ enum Diatonic {
 
 const List<Diatonic> majorDiatonics = [.major_I, .mm_ii, .major_iii, .major_IV, .major_V, .mm_VI, .major_vii];
 
-const List<Diatonic> minorDiatonics = [.minor_i, .mm_ii, .minor_III, .minor_iv, .minor_v, .mm_VI, .minor_VII];
+const List<Diatonic> minorDiatonics = [.minor_i, .minor_II, .minor_III, .minor_iv, .minor_v, .mm_VI, .minor_VII];
 
 // ignore: constant_identifier_names
 enum MajorDiatonic { I, ii, iii, IV, V, VI, vii }

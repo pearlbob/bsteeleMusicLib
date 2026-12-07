@@ -30,8 +30,8 @@ class Chord implements Comparable<Chord> {
   }
 
   static Chord? parseString(String s, int beatsPerBar) {
-    s = s.replaceAll('(', '')..replaceAll(')', ''); //  measure comments are dead
-    return parse(MarkedString(s), beatsPerBar);
+    final String input = s.replaceAll('(', '')..replaceAll(')', ''); //  measure comments are dead
+    return parse(MarkedString(input), beatsPerBar);
   }
 
   static Chord? parse(MarkedString markedString, int beatsPerBar) {
