@@ -1,5 +1,3 @@
-import 'package:bsteele_music_lib/songs/chord.dart';
-import 'package:bsteele_music_lib/songs/chord_anticipation_or_delay.dart';
 import 'package:bsteele_music_lib/songs/chord_descriptor.dart';
 import 'package:bsteele_music_lib/songs/scale_chord.dart';
 import 'package:bsteele_music_lib/songs/scale_note.dart';
