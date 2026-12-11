@@ -33,7 +33,9 @@ void main() {
   });
 
   test('triad sampling', () {
+    expect(getModeTriad(MajorKey.Fs, Mode.ionian, 1 - 1), ScaleChord(ScaleNote.Fs, ChordDescriptor.major));
     expect(getModeTriad(MajorKey.Fs, Mode.mixolydian, 1 - 1), ScaleChord(ScaleNote.Fs, ChordDescriptor.major));
+    expect(getModeTriad(MajorKey.Gb, Mode.mixolydian, 1 - 1), ScaleChord(ScaleNote.Gb, ChordDescriptor.major));
     expect(getModeTriad(MajorKey.Db, Mode.ionian, 6 - 1), ScaleChord(ScaleNote.Bb, ChordDescriptor.minor));
     expect(getModeTriad(MajorKey.Db, Mode.ionian, 7 - 1), ScaleChord(ScaleNote.C, ChordDescriptor.diminished));
     expect(getModeTriad(MajorKey.Ab, Mode.phrygian, 6 - 1), ScaleChord(ScaleNote.E, ChordDescriptor.major));

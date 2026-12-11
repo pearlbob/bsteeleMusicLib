@@ -64,6 +64,14 @@ class ScaleChord implements Comparable<ScaleChord> {
     return ScaleChord(alias, _chordDescriptor);
   }
 
+  ScaleChord asSharp() {
+    return ScaleChord(scaleNote.asSharp(), _chordDescriptor);
+  }
+
+  ScaleChord asFlat() {
+    return ScaleChord(scaleNote.asFlat(), _chordDescriptor);
+  }
+
   Set<ChordComponent> getChordComponents() {
     return chordDescriptor.chordComponents;
   }
