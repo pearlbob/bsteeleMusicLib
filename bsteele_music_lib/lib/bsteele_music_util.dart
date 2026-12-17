@@ -3405,10 +3405,10 @@ coerced to reflect the songlist's last modification for that song.
             }
             {
               //  weigh the diatonic weights
-              List<int> weights = List<int>.filled(MusicConstants.notesPerScale, 1);
-              weights[MajorDiatonic.I.index] = 5;
-              weights[MajorDiatonic.IV.index] = 2;
-              weights[MajorDiatonic.V.index] = 2;
+              List<int> weights = List<int>.filled(Diatonic.values.length, 1);
+              weights[Diatonic.I.index] = 5;
+              weights[Diatonic.IV.index] = 2;
+              weights[Diatonic.V.index] = 2;
 
               MajorKey bestKey = MajorKey.A;
               int max = 0;

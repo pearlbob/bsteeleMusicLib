@@ -5,22 +5,23 @@ import 'package:bsteele_music_lib/util/util.dart';
 import 'chord_descriptor.dart';
 
 enum Diatonic {
-  major_I('I', 1 - 1, 0),
-  mm_ii('ii', 2 - 1, 2),
-  major_iii('iii', 3 - 1, 4),
-  major_IV('IV', 4 - 1, 5),
-  major_V('V', 5 - 1, 7),
-  mm_VI('VI', 6 - 1, 9),
-  major_vii('vii', 7 - 1, 10),
-  minor_i('i', 1 - 1, 1),
-  minor_II('II', 2 - 1, 2),
-  minor_III('III', 3 - 1, 4),
-  minor_iv('iv', 4 - 1, 5),
-  minor_v('v', 5 - 1, 7),
-  mm_vi('vi', 6 - 1, 9),
-  minor_VII('VII', 7 - 1, 10);
+  I(1 - 1, 0),
+  II(2 - 1, 2),
+  III(3 - 1, 4),
+  IV(4 - 1, 5),
+  V(5 - 1, 7),
+  VI(6 - 1, 9),
+  VII(7 - 1, 10),
 
-  Diatonic(this._label, this.scaleOffset, this.halfStep);
+  i(1 - 1, 1),
+  ii(2 - 1, 2),
+  iii(3 - 1, 4),
+  iv(4 - 1, 5),
+  v(5 - 1, 7),
+  vi(6 - 1, 9),
+  vii(7 - 1, 10);
+
+  Diatonic(this.scaleOffset, this.halfStep);
 
   static List<Diatonic> parse(String s) {
     List<Diatonic> ret = [];
@@ -29,7 +30,7 @@ enum Diatonic {
       if (diatonicLabel.isEmpty) continue;
       Diatonic? diatonic;
       for (Diatonic d in Diatonic.values) {
-        if (diatonicLabel == d._label) {
+        if (diatonicLabel == d.name) {
           diatonic = d;
           break;
         }
@@ -48,26 +49,15 @@ enum Diatonic {
   }
 
   bool isMajor() {
-    return _cache.putIfAbsent(this, () => Util.startsWithUppercase(_label));
+    return _cache.putIfAbsent(this, () => Util.startsWithUppercase(name));
   }
 
   static final _cache = <Diatonic, bool>{};
 
-  String get label => _label;
-  final String _label;
+  String get label => name;
   final int scaleOffset;
   final int halfStep;
 }
-
-const List<Diatonic> majorDiatonics = [.major_I, .mm_ii, .major_iii, .major_IV, .major_V, .mm_VI, .major_vii];
-
-const List<Diatonic> minorDiatonics = [.minor_i, .minor_II, .minor_III, .minor_iv, .minor_v, .mm_VI, .minor_VII];
-
-// ignore: constant_identifier_names
-enum MajorDiatonic { I, ii, iii, IV, V, VI, vii }
-
-// ignore: constant_identifier_names
-enum MinorDiatonic { i, ii, III, iv, v, VI, VII }
 
 class MusicConstants {
   static const int tuningStandardHz = 440;
@@ -112,7 +102,8 @@ class MusicConstants {
     return pow(2, (cents / 1200)).toDouble();
   }
 
-  static const double halfStepFrequencyRatio = 1.0594630943592953; //  halfStepsToRatio(1)
+  static const double halfStepFrequencyRatio =
+      1.0594630943592953; //  halfStepsToRatio(1)
 
   //  has to be ahead of it's use since it's static
   static final List<ChordDescriptor> _majorDiatonicChordModifiers = [
@@ -127,7 +118,8 @@ class MusicConstants {
 
   ///    Return the major diatonic chord descriptor for the given degree.
   static ChordDescriptor getMajorDiatonicChordModifier(int degree) {
-    return _majorDiatonicChordModifiers[degree % _majorDiatonicChordModifiers.length];
+    return _majorDiatonicChordModifiers[degree %
+        _majorDiatonicChordModifiers.length];
   }
 
   //  has to be ahead of it's use since it's static
@@ -143,7 +135,8 @@ class MusicConstants {
 
   ///  Return the major diatonic chord descriptor for the given degree.
   static ChordDescriptor getMinorDiatonicChordModifier(int degree) {
-    return _minorDiatonicChordModifiers[degree % _minorDiatonicChordModifiers.length];
+    return _minorDiatonicChordModifiers[degree %
+        _minorDiatonicChordModifiers.length];
   }
 }
 

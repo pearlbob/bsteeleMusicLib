@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:bsteele_music_lib/app_logger.dart';
 import 'package:bsteele_music_lib/songs/chord_descriptor.dart';
 import 'package:bsteele_music_lib/songs/key.dart';
@@ -5,6 +7,7 @@ import 'package:bsteele_music_lib/songs/mode.dart';
 import 'package:bsteele_music_lib/songs/music_constants.dart';
 import 'package:bsteele_music_lib/songs/scale_chord.dart';
 import 'package:bsteele_music_lib/songs/scale_note.dart';
+import 'package:bsteele_music_lib/util/util.dart';
 import 'package:logger/logger.dart';
 import 'package:test/test.dart';
 
@@ -16,7 +19,40 @@ void main() {
     for (var mode in Mode.values) {
       logger.i('  ${mode.name}  ');
       logger.i('     ${mode.chordComponents}');
+      logger.i('     ${mode.diatonics.map((e) => e.name)}');
+      bool isMajor = Util.startsWithUppercase(mode.diatonics.first.label);
+      expect(isMajor, mode.isMajor);
     }
+    
+    expect(
+      Mode.ionian.diatonics.map((e) => e.name).toString(),
+      '(I, ii, iii, IV, V, vi, vii)',
+    );
+    expect(
+      Mode.dorian.diatonics.map((e) => e.name).toString(),
+      '(i, ii, III, IV, v, vi, VII)',
+    );
+    expect(
+      Mode.phrygian.diatonics.map((e) => e.name).toString(),
+      '(i, ii, III, IV, v, VI, vii)',
+    );
+    expect(
+      Mode.lydian.diatonics.map((e) => e.name).toString(),
+      '(I, II, iii, iv, V, vi, vii)',
+    );
+    expect(
+      Mode.mixolydian.diatonics.map((e) => e.name).toString(),
+      '(I, ii, iii, IV, v, vi, VII)',
+    );
+    expect(
+      Mode.aeolian.diatonics.map((e) => e.name).toString(),
+      '(i, ii, III, iv, v, VI, VII)',
+    );
+    expect(
+      Mode.locrian.diatonics.map((e) => e.name).toString(),
+      '(i, II, iii, iv, V, VI, vii)',
+    );
+
   });
 
   test('test triads', () {

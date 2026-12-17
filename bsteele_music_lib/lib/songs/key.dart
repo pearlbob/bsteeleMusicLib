@@ -151,8 +151,13 @@ Map<String, MajorKeyEnum> keyEnumMap = {};
 /// Seven flats and seven sharps are not included.
 @immutable
 final class MajorKey extends Key implements Comparable<MajorKey> {
-  MajorKey._(this.majorKeyEnum, this.keyValue, this.halfStep, this.capoLocation, this.minorKeyEnum)
-    : keyScaleNote = ScaleNote.valueOf(keyEnumToString(majorKeyEnum))!,
+  MajorKey._(
+    this.majorKeyEnum,
+    this.keyValue,
+    this.halfStep,
+    this.capoLocation,
+    this.minorKeyEnum,
+  ) : keyScaleNote = ScaleNote.valueOf(keyEnumToString(majorKeyEnum))!,
       _minorKey = MinorKey.get(minorKeyEnum);
 
   static final Gb = get(.Gb);
@@ -175,7 +180,8 @@ final class MajorKey extends Key implements Comparable<MajorKey> {
 
   static MajorKey byHalfStep({int offset = 0}) {
     var off = offset % halfStepsPerOctave;
-    if (offset > 0 && off == MusicConstants.halfStepsFromAtoC + halfStepsPerOctave / 2) {
+    if (offset > 0 &&
+        off == MusicConstants.halfStepsFromAtoC + halfStepsPerOctave / 2) {
       //  the F# vs Gb split
       return MajorKey.Fs;
     }
@@ -208,7 +214,9 @@ final class MajorKey extends Key implements Comparable<MajorKey> {
   static final RegExp _hashSignRegExp = RegExp(r'[♯#]');
 
   static MajorKey? parseString(String s) {
-    MajorKeyEnum? keyEnum = _getKeyEnum(s.replaceAll('♭', 'b').replaceAll(_hashSignRegExp, 's'));
+    MajorKeyEnum? keyEnum = _getKeyEnum(
+      s.replaceAll('♭', 'b').replaceAll(_hashSignRegExp, 's'),
+    );
     if (keyEnum != null) {
       return get(keyEnum);
     }
@@ -220,11 +228,15 @@ final class MajorKey extends Key implements Comparable<MajorKey> {
   static final bassStaffTopPitch = Pitch.get(.A3);
   static final double bassStaffTop = _staffSpacesFromA0(bassStaffTopPitch);
   static final bass8vbStaffTopPitch = Pitch.get(.A2);
-  static final double bass8vbStaffTop = _staffSpacesFromA0(bass8vbStaffTopPitch);
+  static final double bass8vbStaffTop = _staffSpacesFromA0(
+    bass8vbStaffTopPitch,
+  );
 
   static double _staffSpacesFromA0(Pitch pitch) {
     return (pitch.scaleNumber +
-            (pitch.scaleNumber >= _notesFromAtoC ? pitch.octaveNumber - 1 : pitch.octaveNumber) *
+            (pitch.scaleNumber >= _notesFromAtoC
+                    ? pitch.octaveNumber - 1
+                    : pitch.octaveNumber) *
                 MusicConstants.notesPerScale) /
         2;
   }
@@ -281,7 +293,8 @@ final class MajorKey extends Key implements Comparable<MajorKey> {
 
   MajorKey _getKeyByHalfStep(int step) {
     final modStep = step % _flatKeyEnumsByHalfStep.length;
-    if (isSharp && modStep == MusicConstants.halfStepsFromAtoC + halfStepsPerOctave / 2) {
+    if (isSharp &&
+        modStep == MusicConstants.halfStepsFromAtoC + halfStepsPerOctave / 2) {
       //  the F# vs Gb split
       return MajorKey.Fs;
     }
@@ -344,7 +357,9 @@ final class MajorKey extends Key implements Comparable<MajorKey> {
   }
 
   static MajorKey getKeyByScaleNote(ScaleNote scaleNote) {
-    var keyEnums = MajorKeyEnum.values.where((e) => MajorKey.get(e).keyScaleNote == scaleNote);
+    var keyEnums = MajorKeyEnum.values.where(
+      (e) => MajorKey.get(e).keyScaleNote == scaleNote,
+    );
     if (keyEnums.isEmpty) return MajorKey.getDefault();
     return MajorKey.get(keyEnums.first);
   }
@@ -352,7 +367,9 @@ final class MajorKey extends Key implements Comparable<MajorKey> {
   /// Return this major key representation as a minor key.
   MajorKey getMinorKey() {
     // the key's tonic    fixme: should be calculated once only
-    return getKeyByHalfStep(getHalfStep() + _majorScale[6 - 1]); //  counts from 0
+    return getKeyByHalfStep(
+      getHalfStep() + _majorScale[6 - 1],
+    ); //  counts from 0
   }
 
   /// Guess the key from the collection of scale notes in a given song.
@@ -397,7 +414,8 @@ final class MajorKey extends Key implements Comparable<MajorKey> {
         }
 
         //  find the max score with the minimum key value
-        if (score > maxScore || (score == maxScore && key.keyValue.abs() < minKeyValue)) {
+        if (score > maxScore ||
+            (score == maxScore && key.keyValue.abs() < minKeyValue)) {
           ret = key;
           maxScore = score;
           minKeyValue = key.keyValue.abs();
@@ -477,7 +495,9 @@ final class MajorKey extends Key implements Comparable<MajorKey> {
 
   /// get the key's scale note for the given note
   ScaleNote getKeyScaleNoteFor(ScaleNote note) {
-    return getMajorScaleByNote(note.scaleNumber - getKeyScaleNote().scaleNumber);
+    return getMajorScaleByNote(
+      note.scaleNumber - getKeyScaleNote().scaleNumber,
+    );
   }
 
   /// Return the required accidental for this pitch in terms of the key.
@@ -564,7 +584,10 @@ final class MajorKey extends Key implements Comparable<MajorKey> {
 
   /// Counts from zero.
   ScaleNote getKeyScaleNoteByHalfStep(int halfStep) {
-    int getHalfStep = halfStep + keyValue * MusicConstants.halfStepsToFifth + MusicConstants.halfStepsFromAtoC;
+    int getHalfStep =
+        halfStep +
+        keyValue * MusicConstants.halfStepsToFifth +
+        MusicConstants.halfStepsFromAtoC;
     return getScaleNoteByHalfStep(getHalfStep);
   }
 
@@ -582,7 +605,9 @@ final class MajorKey extends Key implements Comparable<MajorKey> {
 
   ScaleNote _getScaleNoteByHalfStepNoAdjustment(int halfSteps) {
     halfSteps = halfSteps % halfStepsPerOctave;
-    ScaleNote ret = isSharp ? ScaleNote.getSharpByHalfStep(halfSteps) : ScaleNote.getFlatByHalfStep(halfSteps);
+    ScaleNote ret = isSharp
+        ? ScaleNote.getSharpByHalfStep(halfSteps)
+        : ScaleNote.getFlatByHalfStep(halfSteps);
     return ret;
   }
 
@@ -600,7 +625,9 @@ final class MajorKey extends Key implements Comparable<MajorKey> {
 
   ScaleNote _getScaleNoteEnumByHalfStepNoAdjustment(int halfSteps) {
     halfSteps = halfSteps % halfStepsPerOctave;
-    ScaleNote ret = isSharp ? ScaleNote.getSharpByHalfStep(halfSteps) : ScaleNote.getFlatByHalfStep(halfSteps);
+    ScaleNote ret = isSharp
+        ? ScaleNote.getSharpByHalfStep(halfSteps)
+        : ScaleNote.getFlatByHalfStep(halfSteps);
     return ret;
   }
 
@@ -641,7 +668,9 @@ final class MajorKey extends Key implements Comparable<MajorKey> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is MajorKey && runtimeType == other.runtimeType && majorKeyEnum == other.majorKeyEnum;
+      other is MajorKey &&
+          runtimeType == other.runtimeType &&
+          majorKeyEnum == other.majorKeyEnum;
 
   @override
   int get hashCode => majorKeyEnum.hashCode;
@@ -678,7 +707,9 @@ final class MajorKey extends Key implements Comparable<MajorKey> {
       return MajorKey.C;
     }
     try {
-      return Key._getMajorKeys().values.where((k) => k.keyScaleNote == sn).first;
+      return Key._getMajorKeys().values
+          .where((k) => k.keyScaleNote == sn)
+          .first;
     } catch (e) {
       return MajorKey.C;
     }
@@ -776,8 +807,8 @@ final class MajorKey extends Key implements Comparable<MajorKey> {
 
   //  have to be set after initialization of all keys
   late final ScaleNote _keyMinorScaleNote;
-  late final List<ScaleChord> _majorDiatonics;
-  late final List<ScaleChord> _minorDiatonics;
+  late final List<ScaleChord> _majorDiatonics; //  fixme
+  late final List<ScaleChord> _minorDiatonics; //  fixme
 }
 
 @immutable
@@ -812,10 +843,17 @@ abstract final class Key {
         } else if (halfStep >= keyCHalfStep) {
           capoLocation = halfStep - keyCHalfStep;
         } else {
-          capoLocation = (halfStep + MusicConstants.halfStepsPerOctave) - keyGHalfStep;
+          capoLocation =
+              (halfStep + MusicConstants.halfStepsPerOctave) - keyGHalfStep;
         }
 
-        _keyMap[keInit] = MajorKey._(keInit, init[1], halfStep, capoLocation, init[3]);
+        _keyMap[keInit] = MajorKey._(
+          keInit,
+          init[1],
+          halfStep,
+          capoLocation,
+          init[3],
+        );
       }
 
       //  majorDiatonics needs majorScale which is initialized after the initialization
@@ -831,13 +869,25 @@ abstract final class Key {
           key._capoKey = keyG;
         }
 
-        key._majorDiatonics = List<ScaleChord>.generate(MusicConstants.notesPerScale, (i) {
-          return ScaleChord(key.getMajorScaleByNote(i), MusicConstants.getMajorDiatonicChordModifier(i));
-        });
+        key._majorDiatonics = List<ScaleChord>.generate(
+          MusicConstants.notesPerScale,
+          (i) {
+            return ScaleChord(
+              key.getMajorScaleByNote(i),
+              MusicConstants.getMajorDiatonicChordModifier(i),
+            );
+          },
+        );
 
-        key._minorDiatonics = List<ScaleChord>.generate(MusicConstants.notesPerScale, (i) {
-          return ScaleChord(key.getMinorScaleByNote(i), MusicConstants.getMinorDiatonicChordModifier(i));
-        });
+        key._minorDiatonics = List<ScaleChord>.generate(
+          MusicConstants.notesPerScale,
+          (i) {
+            return ScaleChord(
+              key.getMinorScaleByNote(i),
+              MusicConstants.getMinorDiatonicChordModifier(i),
+            );
+          },
+        );
       }
 
       //  compute the minor scale note
@@ -873,7 +923,8 @@ final class MinorKey implements Key, Comparable<MinorKey> {
   static final gs = get(.gs);
   static final ds = get(.ds);
 
-  MinorKey._(this.minorKeyEnum) : _majorKeyEnum = MajorKeyEnum.values[minorKeyEnum.index];
+  MinorKey._(this.minorKeyEnum)
+    : _majorKeyEnum = MajorKeyEnum.values[minorKeyEnum.index];
 
   static MinorKey get(MinorKeyEnum ke) {
     if (_minorMap == null) {

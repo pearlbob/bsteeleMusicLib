@@ -14,16 +14,12 @@ void main() {
       expect(list[3].isMajor(), true);
     }
 
-    expect(Diatonic.major_I.scaleOffset, 0);
-    expect(Diatonic.minor_III.scaleOffset, 2);
-    expect(Diatonic.major_IV.scaleOffset, 3);
-    expect(Diatonic.major_vii.scaleOffset, 6);
+    expect(Diatonic.I.scaleOffset, 0);
+    expect(Diatonic.iii.scaleOffset, 2);
+    expect(Diatonic.IV.scaleOffset, 3);
+    expect(Diatonic.VII.scaleOffset, 6);
 
-    for (Diatonic d in majorDiatonics) {
-      List<Diatonic> list = parseTest(d.label);
-      assert(list.first == d);
-    }
-    for (Diatonic d in minorDiatonics) {
+    for (Diatonic d in Diatonic.values) {
       List<Diatonic> list = parseTest(d.label);
       assert(list.first == d);
     }
