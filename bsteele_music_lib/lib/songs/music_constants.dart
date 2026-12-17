@@ -26,7 +26,7 @@ enum Diatonic {
   static List<Diatonic> parse(String s) {
     List<Diatonic> ret = [];
 
-    for (String diatonicLabel in s.split(' ')) {
+    for (String diatonicLabel in s.trim().split(' ')) {
       if (diatonicLabel.isEmpty) continue;
       Diatonic? diatonic;
       for (Diatonic d in Diatonic.values) {

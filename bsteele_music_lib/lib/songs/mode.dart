@@ -204,6 +204,23 @@ ScaleNote getModeChromaticNote(MajorKey key, Mode mode, int halfStep) {
   return key.getKeyScaleNoteByHalfStep(halfStep).asSharp(value: key.isSharp);
 }
 
+List<ScaleNote> getModeScaleNotes(MajorKey key, Mode mode) {
+  List<ScaleNote> ret = [];
+  for (int note = 0; note < MusicConstants.notesPerScale; note++) {
+    ret.add(getModeScaleNote(key, mode, note).asFlat());
+  }
+  return ret;
+}
+
+List<ScaleChord> getModeTriads(MajorKey key, Mode mode) {
+  List<ScaleChord> ret = [];
+  for (int note = 0; note < MusicConstants.notesPerScale; note++) {
+    final ScaleNote scaleNote = getModeScaleNote(key, mode, note);
+    ret.add(ScaleChord(scaleNote, _modeChordDescriptorMap[mode]![note]));
+  }
+  return ret;
+}
+
 ScaleChord getModeTriad(MajorKey key, Mode mode, int note) {
   final int limitedNote = note % MusicConstants.notesPerScale;
   final ScaleNote scaleNote = getModeScaleNote(key, mode, limitedNote);
