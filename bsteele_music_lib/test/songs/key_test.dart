@@ -1065,7 +1065,23 @@ void main() {
     expect(getModeScaleNote(MajorKey.A, Mode.mixolydian, 4 - 1), ScaleNote.D);
     expect(getModeScaleNote(MajorKey.A, Mode.mixolydian, 5 - 1), ScaleNote.E);
     expect(getModeScaleNote(MajorKey.A, Mode.mixolydian, 7 - 1), ScaleNote.G);
+  });
 
+  test('test mode from halfSteps', () {
+    expect(getModeScaleNoteFromHalfSteps(MajorKey.A, Mode.mixolydian, 1 - 1), ScaleNote.A);
+    expect(getModeScaleNoteFromHalfSteps(MajorKey.A, Mode.mixolydian, 2 - 1), null);
+    expect(getModeScaleNoteFromHalfSteps(MajorKey.A, Mode.mixolydian, 3 - 1), ScaleNote.B);
+    expect(getModeScaleNoteFromHalfSteps(MajorKey.A, Mode.mixolydian, 4 - 1), null);
+    expect(getModeScaleNoteFromHalfSteps(MajorKey.A, Mode.mixolydian, 5 - 1), ScaleNote.Cs);
+    expect(getModeScaleNoteFromHalfSteps(MajorKey.A, Mode.mixolydian, 6 - 1), ScaleNote.D);
+    expect(getModeScaleNoteFromHalfSteps(MajorKey.A, Mode.mixolydian, 7 - 1), null);
+    expect(getModeScaleNoteFromHalfSteps(MajorKey.A, Mode.mixolydian, 8 - 1), ScaleNote.E);
+    expect(getModeScaleNoteFromHalfSteps(MajorKey.A, Mode.mixolydian, 9 - 1), null);
+    expect(getModeScaleNoteFromHalfSteps(MajorKey.A, Mode.mixolydian, 10 - 1), ScaleNote.Fs);
+    expect(getModeScaleNoteFromHalfSteps(MajorKey.A, Mode.mixolydian, 11 - 1), ScaleNote.G);
+    expect(getModeScaleNoteFromHalfSteps(MajorKey.A, Mode.mixolydian, 12 - 1), null);
+    expect(getModeScaleNoteFromHalfSteps(MajorKey.A, Mode.mixolydian, 13 - 1), ScaleNote.A);
+    expect(getModeScaleNoteFromHalfSteps(MajorKey.A, Mode.mixolydian, 14 - 1), null);
   });
 
   test('test mode chromatic scales', () {

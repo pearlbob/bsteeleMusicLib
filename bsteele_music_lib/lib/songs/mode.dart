@@ -200,6 +200,23 @@ ScaleNote getModeScaleNote(MajorKey key, Mode mode, int note) {
       .asSharp(value: key.isSharp);
 }
 
+ScaleNote? getModeScaleNoteFromHalfSteps(
+  MajorKey key,
+  Mode mode,
+  int halfSteps,
+) {
+  final List<ChordComponent> components = mode.chordComponents;
+  final limitedHalfSteps = halfSteps % MusicConstants.halfStepsPerOctave;
+  try {
+    var component = components.firstWhere((c) => c.halfSteps == limitedHalfSteps);
+    return key
+        .getKeyScaleNoteByHalfStep(component.halfSteps)
+        .asSharp(value: key.isSharp);
+  } catch (e) {
+    return null;
+  }
+}
+
 ScaleNote getModeChromaticNote(MajorKey key, Mode mode, int halfStep) {
   return key.getKeyScaleNoteByHalfStep(halfStep).asSharp(value: key.isSharp);
 }
